@@ -12,6 +12,9 @@ from secscan import audit_headers, audit_url, score_headers
 
 
 class _HardenedHandler(http.server.BaseHTTPRequestHandler):
+    server_version = "HardenedApp"
+    sys_version = ""
+
     def do_GET(self) -> None:  # noqa: N802
         self.send_response(200)
         self.send_header("Strict-Transport-Security", "max-age=31536000; includeSubDomains")
